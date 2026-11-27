@@ -1,12 +1,21 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import {
+  FRICTION,
+  REPEL_FORCE,
+  REPEL_RADIUS_SQ,
+  SPRING,
+  colorIndex,
+  particleColors,
+  sampleShape,
+  waitForDisplayFont,
+  type Point,
+} from '@/lib/particles'
 
 // Sfondo a particelle: porta l'algoritmo della bozza approvata
 // (docs/specs/bozza-sito-approvata.html). Le particelle si dispongono nella
 // forma indicata da `data-shape` della sezione attiva e si scostano dal puntatore.
-
-type Point = [number, number]
 
 interface Particle {
   x: number
@@ -17,47 +26,8 @@ interface Particle {
   c: number
 }
 
-const FONT_FAMILY = '"Space Grotesk Variable", Arial, sans-serif'
 const MOBILE_COUNT_BREAKPOINT = 720
 const OFFSCREEN = -9999
-
-function sampleShape(text: string, count: number): Point[] {
-  const W = 640
-  const H = 360
-  const c = document.createElement('canvas')
-  c.width = W
-  c.height = H
-  const g = c.getContext('2d')
-  if (!g) return []
-  g.fillStyle = '#000'
-  g.fillRect(0, 0, W, H)
-  g.fillStyle = '#fff'
-  g.textAlign = 'center'
-  g.textBaseline = 'middle'
-  let size = 300
-  g.font = `700 ${size}px ${FONT_FAMILY}`
-  while (g.measureText(text).width > W * 0.92 && size > 40) {
-    size -= 10
-    g.font = `700 ${size}px ${FONT_FAMILY}`
-  }
-  g.fillText(text, W / 2, H / 2 + size * 0.04)
-  const data = g.getImageData(0, 0, W, H).data
-  const pts: Point[] = []
-  for (let y = 0; y < H; y += 2) {
-    for (let x = 0; x < W; x += 2) {
-      if ((data[(y * W + x) * 4] ?? 0) > 128) pts.push([x / W - 0.5, y / H - 0.5])
-    }
-  }
-  const out: Point[] = []
-  for (let i = 0; i < count; i++) {
-    const p: Point = pts.length ? (pts[(i * 7919) % pts.length] ?? [0, 0]) : [0, 0]
-    out.push([
-      p[0] + (Math.random() - 0.5) * 0.004,
-      p[1] + (Math.random() - 0.5) * 0.004,
-    ])
-  }
-  return out
-}
 
 export default function ParticleField() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -136,11 +106,7 @@ export default function ParticleField() {
       const py = state.pointerY
       const t = performance.now() * 0.001
       const alpha = mobile ? 0.28 : 0.9
-      const cols = [
-        `rgba(47,111,208,${alpha})`,
-        `rgba(76,155,255,${alpha})`,
-        `rgba(6,17,31,${alpha * 0.8})`,
-      ]
+      const cols = particleColors(alpha)
       for (let i = 0; i < state.parts.length; i++) {
         const p = state.parts[i]
         const tg = target[i]
@@ -153,23 +119,23 @@ export default function ParticleField() {
           p.x = tx
           p.y = ty
         } else {
-          p.vx += (tx - p.x) * 0.018
-          p.vy += (ty - p.y) * 0.018
+          p.vx += (tx - p.x) * SPRING
+          p.vy += (ty - p.y) * SPRING
           const dx = p.x - px
           const dy = p.y - py
           const d2 = dx * dx + dy * dy
-          if (d2 < 12000) {
-            const f = ((12000 - d2) / 12000) * 2.2
+          if (d2 < REPEL_RADIUS_SQ) {
+            const f = ((REPEL_RADIUS_SQ - d2) / REPEL_RADIUS_SQ) * REPEL_FORCE
             const d = Math.sqrt(d2) || 1
             p.vx += (dx / d) * f
             p.vy += (dy / d) * f
           }
-          p.vx *= 0.86
-          p.vy *= 0.86
+          p.vx *= FRICTION
+          p.vy *= FRICTION
           p.x += p.vx
           p.y += p.vy
         }
-        ctx.fillStyle = cols[p.c < 0.55 ? 0 : p.c < 0.85 ? 1 : 2] ?? cols[0] ?? ''
+        ctx.fillStyle = cols[colorIndex(p.c)]
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.s, 0, 6.2832)
         ctx.fill()
@@ -264,11 +230,7 @@ export default function ParticleField() {
     document.documentElement.addEventListener('pointerleave', resetPointer)
     reducedQuery.addEventListener('change', onReducedChange)
 
-    const fontsReady = document.fonts
-      ? document.fonts
-          .load('700 100px "Space Grotesk Variable"', 'AB8+ZEROCRMR&DWWW@')
-          .catch(() => undefined)
-      : Promise.resolve(undefined)
+    const fontsReady = waitForDisplayFont()
 
     void fontsReady.then(() => {
       if (state.disposed) return
