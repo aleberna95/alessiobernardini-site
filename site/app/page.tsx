@@ -1,3 +1,4 @@
+import ParticleField from '@/components/ParticleField'
 import Nav from '@/components/Nav'
 import Hero from '@/components/sections/Hero'
 import About from '@/components/sections/About'
@@ -9,6 +10,7 @@ import Sites from '@/components/sections/Sites'
 export default function Home() {
   return (
     <>
+      <ParticleField />
       <Nav />
       <main className="relative z-[2] px-[clamp(20px,5vw,64px)]">
         <Hero />
