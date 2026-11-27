@@ -72,3 +72,10 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Cursore lampeggiante della didascalia di /qr */
+@keyframes qr-blink {
+  50% {
+    opacity: 0;
+  }
+}

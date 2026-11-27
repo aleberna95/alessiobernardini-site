@@ -1,26 +1,47 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
-import styles from './qr.module.css'
+import { useEffect, useMemo, useRef } from 'react'
+import {
+  COLOR_ACCENT,
+  COLOR_ACCENT_2,
+  colorIndex,
+  particleColors,
+  REPEL_FORCE,
+  REPEL_RADIUS_SQ,
+  sampleShape,
+  waitForDisplayFont,
+  type Point,
+} from '@/lib/particles'
 
 const SIZE = 25
-const CENTER = (SIZE - 1) / 2
-const MAX_DIST = Math.hypot(CENTER, CENTER)
 
-// Ritardo massimo dello stagger di "materializzazione" (ms)
-const STAGGER = 900
-// La scansione parte a 1000ms (delay CSS) e dura 1200ms -> finisce a 2200ms.
-// Redirect ~0.8s dopo la fine della scansione; l'uscita ~600ms prima.
-const EXIT_AT = 2400
-const REDIRECT_AT = 3000
-// Redirect quasi immediato per chi preferisce meno animazioni
+// Timeline (ms dal mount)
+const QR_AT = 0 // le particelle partono verso il QR
+const SCAN_AT = 1100 // inizia la linea di scansione
+const AB_AT = 1900 // le particelle vanno verso "AB"
+const REDIRECT_AT = 2900
 const REDUCED_REDIRECT_AT = 350
+// Se a AB_AT il font non è pronto si aspetta al massimo altri 300 ms
+const FONT_GRACE = 300
+
+// Fisica: più rapida della home (0.018 / 0.86) perché il QR deve formarsi in ~1 s
+const SPRING = 0.045
+const FRICTION = 0.82
+
+// Ampiezza dell'oscillazione: ridotta con QR fermo, altrimenti il QR "trema"
+const WOBBLE_QR = 0.4
+const WOBBLE_AB = 1.2
+
+const NAVY = 'rgba(6,17,31,0.9)'
+const PARTICLE_ALPHA = 0.9
+const SCAN_PAD = 16 // la linea sporge dal QR di 8px per lato
+const SCAN_HIT = 10 // distanza (px) entro cui la particella si illumina
+const FINDER_SWAP_DIST = 20 // il finder torna al colore del sito a <20px dal target AB
 
 type Cell = {
   r: number
   c: number
   finder: boolean
-  delay: number
 }
 
 /**
@@ -97,96 +118,265 @@ function buildCells(): Cell[] {
   for (let r = 0; r < SIZE; r++) {
     for (let c = 0; c < SIZE; c++) {
       if (!dark[r][c]) continue
-      const dist = Math.hypot(r - CENTER, c - CENTER)
       cells.push({
         r,
         c,
         finder: finder[r][c],
-        delay: (dist / MAX_DIST) * STAGGER,
       })
     }
   }
   return cells
 }
 
+
+interface QrParticle {
+  x: number
+  y: number
+  vx: number
+  vy: number
+  s: number
+  c: number
+  cell: number
+  u: number // posizione dentro la cella (0..1, con margine)
+  v: number
+  finder: boolean
+  swapped: boolean
+}
+
+const easeInOutCubic = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+
 export default function QrReveal({ destination }: { destination: string }) {
   const cells = useMemo(() => buildCells(), [])
-  const [exiting, setExiting] = useState(false)
-  const done = useRef(false)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
+    const cv = canvasRef.current
+    if (!cv) return
+    const ctx = cv.getContext('2d')
+    if (!ctx) return
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const w0 = window.innerWidth
+    const h0 = window.innerHeight
+    const count = w0 < 720 ? 1300 : 2600
+    const margin = 0.12
+
+    const state = {
+      parts: [] as QrParticle[],
+      ab: null as Point[] | null,
+      pointerX: -9999,
+      pointerY: -9999,
+      raf: 0,
+      done: false,
+      disposed: false,
+      start: performance.now() - QR_AT,
+    }
+    const timers: number[] = []
+
+    for (let i = 0; i < count; i++) {
+      const cell = i % cells.length
+      state.parts.push({
+        x: Math.random() * w0,
+        y: Math.random() * h0,
+        vx: 0,
+        vy: 0,
+        s: 1.2 + Math.random() * 2.6,
+        c: Math.random(),
+        cell,
+        u: margin + Math.random() * (1 - 2 * margin),
+        v: margin + Math.random() * (1 - 2 * margin),
+        finder: cells[cell]?.finder ?? false,
+        swapped: false,
+      })
+    }
+
     const go = () => {
-      if (done.current) return
-      done.current = true
+      if (state.done) return
+      state.done = true
       window.location.replace(destination)
     }
 
-    const reduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const cols = particleColors(PARTICLE_ALPHA)
+
+    const draw = (elapsed: number) => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const w = cv.clientWidth
+      const h = cv.clientHeight
+      if (!w || !h) return
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+        cv.width = Math.round(w * dpr)
+        cv.height = Math.round(h * dpr)
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.clearRect(0, 0, w, h)
+
+      // Layout QR
+      const side = Math.min(w, h) * (w < 900 ? 0.72 : 0.42)
+      const moduleSize = side / SIZE
+      const qrCx = w / 2
+      const cy = h * 0.44
+      const qrLeft = qrCx - side / 2
+      const qrTop = cy - side / 2
+      const maxR = moduleSize * 0.45
+      // Layout AB
+      const boxW = w < 900 ? w * 0.9 : w * 0.5
+      const boxH = boxW * 0.5625
+
+      const ab = state.ab
+      const abPhase = !reduced && elapsed >= AB_AT && ab !== null
+      const scanning = !reduced && elapsed >= SCAN_AT && elapsed < AB_AT
+      const scanY = scanning
+        ? qrTop + easeInOutCubic((elapsed - SCAN_AT) / (AB_AT - SCAN_AT)) * side
+        : -9999
+      const amp = abPhase ? WOBBLE_AB : WOBBLE_QR
+      const t = performance.now() * 0.001
+      const px = state.pointerX
+      const py = state.pointerY
+
+      for (let i = 0; i < state.parts.length; i++) {
+        const p = state.parts[i]
+        if (!p) continue
+        let tx: number
+        let ty: number
+        const tg = abPhase ? ab?.[i] : undefined
+        if (tg) {
+          tx = qrCx + tg[0] * boxW
+          ty = cy + tg[1] * boxH
+        } else {
+          const cell = cells[p.cell]
+          tx = qrLeft + ((cell?.c ?? 0) + p.u) * moduleSize
+          ty = qrTop + ((cell?.r ?? 0) + p.v) * moduleSize
+        }
+        if (reduced) {
+          p.x = tx
+          p.y = ty
+        } else {
+          tx += Math.sin(t + i) * amp
+          ty += Math.cos(t * 0.8 + i) * amp
+          p.vx += (tx - p.x) * SPRING
+          p.vy += (ty - p.y) * SPRING
+          const dx = p.x - px
+          const dy = p.y - py
+          const d2 = dx * dx + dy * dy
+          if (d2 < REPEL_RADIUS_SQ) {
+            const f = ((REPEL_RADIUS_SQ - d2) / REPEL_RADIUS_SQ) * REPEL_FORCE
+            const d = Math.sqrt(d2) || 1
+            p.vx += (dx / d) * f
+            p.vy += (dy / d) * f
+          }
+          p.vx *= FRICTION
+          p.vy *= FRICTION
+          p.x += p.vx
+          p.y += p.vy
+          if (tg && p.finder && !p.swapped && Math.hypot(tx - p.x, ty - p.y) < FINDER_SWAP_DIST) {
+            p.swapped = true
+          }
+        }
+        if (scanning && Math.abs(p.y - scanY) < SCAN_HIT) {
+          ctx.fillStyle = COLOR_ACCENT_2
+        } else if (p.finder && !p.swapped) {
+          ctx.fillStyle = NAVY
+        } else {
+          ctx.fillStyle = cols[colorIndex(p.c)]
+        }
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, Math.min(p.s, maxR), 0, 6.2832)
+        ctx.fill()
+      }
+
+      if (scanning) {
+        ctx.save()
+        ctx.shadowBlur = 12
+        ctx.shadowColor = 'rgba(47,111,208,0.6)'
+        ctx.fillStyle = COLOR_ACCENT
+        ctx.fillRect(qrLeft - SCAN_PAD / 2, scanY - 1, side + SCAN_PAD, 2)
+        ctx.restore()
+      }
+    }
+
+    const loop = () => {
+      if (state.disposed) return
+      draw(performance.now() - state.start)
+      state.raf = requestAnimationFrame(loop)
+    }
+
+    const onPointerMove = (e: PointerEvent) => {
+      state.pointerX = e.clientX
+      state.pointerY = e.clientY
+    }
+    const resetPointer = () => {
+      state.pointerX = -9999
+      state.pointerY = -9999
+    }
+    const onResizeReduced = () => draw(0)
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    window.addEventListener('blur', resetPointer)
 
     if (reduced) {
-      const t = window.setTimeout(go, REDUCED_REDIRECT_AT)
-      return () => window.clearTimeout(t)
+      // QR fermo, disegnato una volta, poi redirect quasi immediato
+      draw(0)
+      window.addEventListener('resize', onResizeReduced)
+      timers.push(window.setTimeout(go, REDUCED_REDIRECT_AT))
+    } else {
+      state.raf = requestAnimationFrame(loop)
+      timers.push(window.setTimeout(go, REDIRECT_AT))
+
+      // "AB": il campionamento va in parallelo al QR, che non dipende dal font
+      const sampleAb = () => {
+        if (state.ab || state.disposed) return
+        state.ab = sampleShape('AB', count)
+      }
+      void waitForDisplayFont().then(sampleAb)
+      timers.push(window.setTimeout(sampleAb, AB_AT + FONT_GRACE))
     }
 
-    const exitTimer = window.setTimeout(() => setExiting(true), EXIT_AT)
-    const redirectTimer = window.setTimeout(go, REDIRECT_AT)
     return () => {
-      window.clearTimeout(exitTimer)
-      window.clearTimeout(redirectTimer)
+      state.disposed = true
+      cancelAnimationFrame(state.raf)
+      timers.forEach((id) => window.clearTimeout(id))
+      window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('blur', resetPointer)
+      window.removeEventListener('resize', onResizeReduced)
     }
-  }, [destination])
-
-  const skip = () => {
-    if (done.current) return
-    done.current = true
-    window.location.replace(destination)
-  }
+  }, [cells, destination])
 
   return (
     <div
-      className={styles.overlay}
       role="status"
       aria-live="polite"
       aria-label="Reindirizzamento in corso"
+      className="fixed inset-0 z-[100] overflow-hidden bg-bg"
     >
       {/* Prefetch della destinazione per chi ha connessione lenta */}
       <link rel="prefetch" href={destination} />
 
-      <div className={`${styles.stage} ${exiting ? styles.exiting : ''}`}>
-        <svg
-          className={styles.svg}
-          viewBox={`0 0 ${SIZE} ${SIZE}`}
-          role="img"
-          aria-hidden="true"
-          shapeRendering="geometricPrecision"
+      <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 z-0 block h-full w-full" />
+
+      <div
+        aria-hidden="true"
+        className="absolute top-[18px] left-[clamp(20px,5vw,64px)] z-[2] inline-flex size-8 items-center justify-center rounded-[7px] bg-ink font-[family-name:var(--font-display)] font-bold text-white"
+      >
+        B<span className="text-accent-2">A</span>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-[max(48px,calc(env(safe-area-inset-bottom)+32px))] z-[2] flex flex-col items-center">
+        <div className="flex items-center gap-2 font-[family-name:var(--font-mono)] text-[13px] text-muted">
+          <span className="text-accent">›</span>
+          <span>ti porto sul sito</span>
+          <span
+            aria-hidden="true"
+            className="inline-block h-[14px] w-[7px] bg-accent animate-[qr-blink_1s_steps(1)_infinite] motion-reduce:animate-none"
+          />
+        </div>
+        <a
+          href={destination}
+          className="mt-1 inline-flex min-h-11 items-center px-4 font-[family-name:var(--font-mono)] text-xs text-faint hover:text-text"
         >
-          {cells.map((cell) => (
-            <rect
-              key={`${cell.r}-${cell.c}`}
-              className={`${styles.cell} ${cell.finder ? styles.finder : ''}`}
-              x={cell.c + 0.04}
-              y={cell.r + 0.04}
-              width={0.92}
-              height={0.92}
-              rx={0.22}
-              style={{ animationDelay: `${cell.delay}ms` }}
-            />
-          ))}
-        </svg>
-        <div className={styles.scan} aria-hidden="true" />
+          salta →
+        </a>
       </div>
-
-      <div className={styles.caption}>
-        <span className={styles.dot}>›</span>
-        <span>ti porto sul sito</span>
-        <span className={styles.cursor} aria-hidden="true" />
-      </div>
-
-      <button type="button" className={styles.skip} onClick={skip}>
-        salta →
-      </button>
     </div>
   )
 }
