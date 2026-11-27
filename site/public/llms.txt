@@ -1,31 +1,31 @@
 # Alessio Bernardini
 
-> Full Stack Developer freelance (P.IVA) basato ad Ascoli Piceno, Italia.
-> Disponibile per collaborazioni da remoto in tutta Italia.
+> Full Stack Developer ad Ascoli Piceno, Italia. Oggi in ricerca e sviluppo in CambiaVerso.
 
 ## Chi è
-Alessio Bernardini è un Full Stack Developer con oltre 8 anni di esperienza nello
-sviluppo di applicazioni web e architetture cloud. È specializzato in gestionali su
-misura, app mobile, automazioni e integrazioni API/AI. Opera con P.IVA (02607070444).
+Oltre 8 anni di esperienza in applicazioni web e architetture cloud. Lavora su mobilità,
+agritech e fintech, con sviluppo assistito dall'intelligenza artificiale.
 
-## Servizi
-- Gestionali web su misura (dashboard, report, integrazioni)
-- App iOS, Android e web (PWA)
-- Siti web e landing page ottimizzati SEO
-- Automazioni di flussi di lavoro
-- Integrazioni API REST e Intelligenza Artificiale
+## Progetti personali: Zero
+Una famiglia di app personali. Ognuna ha un server MCP: si collega a Claude e si consulta a parole.
+- Zero Finance (https://zerofinance.it): finanze personali con chat AI, import degli estratti conto, budget e investimenti. Su Google Play.
+- Zero Garage (https://zerogarage.app): scadenze, manutenzione, rifornimenti e spese dell'auto.
+- Zero Fitness (https://zerofitness.app): schede, carichi e progressi, con la progressione dei pesi calcolata seduta dopo seduta.
 
-## Settori
-Mobility, Agritech, FinTech, SaaS enologico.
+## Progetti per clienti
+- Vinifera: CRM per laboratorio enologico (clienti, preventivi con PDF, campioni, pacchetti prepagati, pagamenti a rate). https://viniferastudioenologico.it
 
-## Progetti principali
-- Zero — Personal Finance Manager (app finanza personale con AI, Google Play)
-- Vinifera — CRM per laboratorio di analisi enologiche
-- Acontel — Backend Agritech 4.0 con IoT
-- OnMobility — App e gestionale per mobilità elettrica
+## Esperienza
+- CambiaVerso, ricerca e sviluppo (nov 2026 – oggi)
+- Acontel · Agritech 4.0, Full Stack Developer (mag 2023 – ott 2026): backend per sistemi IoT agricoli
+- OnMobility · Mobilità elettrica, Full Stack Developer (ott 2021 – ott 2026): app e gestionale interno
+
+## Siti
+- https://viniferastudioenologico.it: sito del laboratorio Vinifera Studio
+- https://colleiano.it: sito e gestionale della festa di Colleiano
 
 ## Contatti
 - Sito: https://alessiobernardini.dev
-- Email: alebernardini95@gmail.com
+- Email: alessiobernardinidev@gmail.com
 - LinkedIn: https://www.linkedin.com/in/alessiobernardini
-- GitHub: https://github.com/alessiobernardini
+- P.IVA: 02607070444

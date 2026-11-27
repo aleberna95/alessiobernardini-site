@@ -9,6 +9,7 @@ import { PostHogProvider } from "@/components/analytics/PostHogProvider";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#F6F7F9",
 };
 
 export const metadata: Metadata = {
@@ -18,18 +19,17 @@ export const metadata: Metadata = {
     template: "%s — Alessio Bernardini",
   },
   description:
-    "Full Stack Developer con P.IVA ad Ascoli Piceno. Sviluppo gestionali, app, siti web e automazioni su misura per aziende e professionisti. Disponibile da remoto.",
+    "Full Stack Developer ad Ascoli Piceno. Gestionali, app e automazioni per aziende di agritech, fintech e mobilità. Oggi in ricerca e sviluppo in CambiaVerso.",
   alternates: {
     canonical: "/",
   },
   keywords: [
     "full stack developer",
-    "sviluppo gestionali",
-    "sviluppo app",
-    "automazioni aziendali",
-    "sviluppo software Ascoli Piceno",
-    "freelance developer P.IVA",
-    "CRM su misura",
+    "sviluppo software",
+    "Ascoli Piceno",
+    "agritech",
+    "fintech",
+    "mobilità elettrica",
   ],
   authors: [{ name: "Alessio Bernardini", url: "https://alessiobernardini.dev" }],
   creator: "Alessio Bernardini",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Alessio Bernardini — Full Stack Developer",
     description:
-      "Sviluppo gestionali, app, siti web e automazioni su misura per aziende e professionisti.",
+      "Gestionali, app e automazioni per aziende di agritech, fintech e mobilità. Oggi in ricerca e sviluppo in CambiaVerso.",
     url: "https://alessiobernardini.dev",
     siteName: "Alessio Bernardini",
     locale: "it_IT",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Alessio Bernardini — Full Stack Developer",
     description:
-      "Sviluppo gestionali, app, siti web e automazioni su misura per aziende e professionisti.",
+      "Gestionali, app e automazioni per aziende di agritech, fintech e mobilità. Oggi in ricerca e sviluppo in CambiaVerso.",
     images: ["/og-image.png"],
   },
   robots: {

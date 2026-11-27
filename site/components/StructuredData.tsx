@@ -1,20 +1,21 @@
+import { CONTACT } from '@/lib/content'
+
 export default function StructuredData() {
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Alessio Bernardini",
     url: "https://alessiobernardini.dev",
-    image: "https://alessiobernardini.dev/photo.png",
     jobTitle: "Full Stack Developer",
-    email: "mailto:alebernardini95@gmail.com",
-    telephone: "+39 334 713 2869",
+    email: `mailto:${CONTACT.email}`,
+    worksFor: { "@type": "Organization", name: "CambiaVerso" },
     address: {
       "@type": "PostalAddress",
       addressLocality: "Ascoli Piceno",
       addressCountry: "IT",
     },
     sameAs: [
-      "https://www.linkedin.com/in/alessiobernardini",
+      CONTACT.linkedinUrl,
       "https://github.com/alessiobernardini",
     ],
     knowsAbout: [
@@ -34,28 +35,10 @@ export default function StructuredData() {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: "Alessio Bernardini — Sviluppo Software",
-    description:
-      "Sviluppo di gestionali, app, siti web e automazioni su misura per aziende e professionisti.",
     url: "https://alessiobernardini.dev",
     image: "https://alessiobernardini.dev/og-image.png",
-    priceRange: "€€",
-    founder: {
-      "@type": "Person",
-      name: "Alessio Bernardini",
-    },
     areaServed: { "@type": "Country", name: "Italia" },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Ascoli Piceno",
-      addressCountry: "IT",
-    },
-    vatID: "IT02607070444",
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+39 334 713 2869",
-      email: "alebernardini95@gmail.com",
-      contactType: "sales",
-    },
+    vatID: `IT${CONTACT.vat}`,
   };
 
   return (
