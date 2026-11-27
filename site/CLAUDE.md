@@ -50,6 +50,6 @@ Metadata in `app/layout.tsx`, JSON-LD (`Person` e `ProfessionalService`) in `com
 
 - Alias `@/*` → radice di `site/`.
 - File: `kebab-case` per lib/script, `PascalCase.tsx` per i componenti.
-- `/qr` (`app/qr/`): `QrReveal.tsx` disegna su un canvas le particelle del sito (logica condivisa in `lib/particles.ts`, usata anche da `ParticleField`): compongono il QR (matrice 25×25 di `buildCells()`, 0-1100 ms), una linea blu lo scansiona (1100-1900 ms), poi si ricompongono in "AB" e a 2900 ms parte `window.location.replace('/')` (350 ms con reduced motion, QR fermo). Costanti di timeline in cima al file. Fallback `<noscript>` con meta refresh, `noindex`.
+- `/qr` (`app/qr/`): `QrReveal.tsx` disegna su un canvas le particelle del sito (logica condivisa in `lib/particles.ts`, usata anche da `ParticleField`). Ogni particella fa un tween curvo (Bézier quadratica, easeOutBack con anticipazione, ritardo proprio a onda): si compone nel QR (matrice 25×25 di `buildCells()`, dal centro verso i bordi, 0-~2,8 s), una linea blu lo scansiona (2,7-3,8 s, i finder restano navy), poi morph in "AB" da sinistra a destra (4-~6,2 s) e a 6,6 s parte `window.location.replace('/')` (350 ms con reduced motion, QR fermo). La molla resta solo per la repulsione del puntatore, come offset. Costanti di timeline in cima al file. Fallback `<noscript>` con meta refresh, `noindex`.
 - `firebase.json` (root) serve `site/out`; non ha rewrite per `/qr`.
 - Specifica del redesign e esiti: `docs/specs/redesign-2026.md`.
