@@ -6,6 +6,7 @@ import PersonalProjects from '@/components/sections/PersonalProjects'
 import ClientWork from '@/components/sections/ClientWork'
 import Experience from '@/components/sections/Experience'
 import Sites from '@/components/sections/Sites'
+import Contact from '@/components/sections/Contact'
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
         <ClientWork />
         <Experience />
         <Sites />
+        <Contact />
       </main>
     </>
   )
