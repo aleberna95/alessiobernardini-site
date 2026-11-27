@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Alessio Bernardini – Sviluppo software</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F6F7F9}
+a{color:#1F5FC4;text-decoration:none}a:hover{color:#0E3F8F}
+.card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(14,26,43,0.08);border-color:#C9D6EA}
+</style>
+</helmet>
+<div onPointerMove="{{ onPointer }}" onPointerLeave="{{ onLeave }}" style="position: relative; height: 100vh; width: 100%; overflow: hidden; background: #F6F7F9; color: #0E1A2B; font-family: Inter, Arial, sans-serif">
+
+<canvas ref="{{ setCanvas }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none"></canvas>
+
+<div ref="{{ setScroller }}" onScroll="{{ onScroll }}" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden">
+
+<nav style="position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding: 18px clamp(20px, 5vw, 64px); background: rgba(246,247,249,0.86); backdrop-filter: blur(10px); border-bottom: 1px solid #E3E8EF; font-size: 14px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600"><span style="width: 32px; height: 32px; border-radius: 7px; background: #06111F; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-weight: 700">B<span style="color: #4C9BFF">A</span></span>Alessio Bernardini</span>
+<div style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="#progetti" style="color: #3A4A5E">Progetti</a>
+<a href="#esperienza" style="color: #3A4A5E">Esperienza</a>
+<a href="#siti" style="color: #3A4A5E">Siti</a>
+<a href="#contatti" style="color: #3A4A5E">Contatti</a>
+</div>
+</nav>
+
+<div style="position: relative; z-index: 2; padding: 0 clamp(20px, 5vw, 64px)">
+
+<section data-shape="AB" style="min-height: 86vh; display: flex; flex-direction: column; justify-content: center; gap: 24px; max-width: 620px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2F6FD0">Full Stack Developer · Ascoli Piceno</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; font-size: clamp(40px, 6vw, 68px); line-height: 1.05; letter-spacing: -0.02em; color: #06111F">Sviluppo software per aziende e professionisti.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4A5E">Gestionali, app e automazioni per aziende di agritech, fintech e mobilità. Oggi in ricerca e sviluppo in CambiaVerso.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#progetti" style="padding: 12px 20px; border-radius: 10px; background: #06111F; color: #FFFFFF; font-weight: 600; font-size: 15px">Vedi i progetti</a>
+<a href="#contatti" style="padding: 12px 20px; border-radius: 10px; border: 1px solid #C9D3E0; color: #0E1A2B; font-weight: 600; font-size: 15px">Contatti</a>
+</div>
+</section>
+
+<section data-shape="8+" style="min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: 20px; max-width: 620px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2F6FD0">01 · Chi sono</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #0E1A2B">Oltre 8 anni di esperienza in applicazioni web e architetture cloud. Lavoro su mobilità, agritech e fintech, con sviluppo assistito dall’intelligenza artificiale.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 14px; padding: 18px"><b style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; color: #06111F">8+</b><br><span style="font-size: 14px; color: #5B6B7F">anni di esperienza</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 14px; padding: 18px"><b style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; color: #06111F">6+</b><br><span style="font-size: 14px; color: #5B6B7F">progetti in produzione</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 14px; padding: 18px"><b style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; color: #06111F">4</b><br><span style="font-size: 14px; color: #5B6B7F">settori: mobilità, agritech, fintech, vino</span></div>
+</div>
+</section>
+
+<section id="progetti" data-shape="ZERO" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 20px; max-width: 620px; padding: 56px 0">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2F6FD0">02 · Progetti personali</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; font-size: 36px; color: #06111F">Zero</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A4A5E">Una famiglia di app personali. Ognuna ha un server MCP: si collega a Claude e si consulta a parole.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<article class="card" style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 4px 8px; border-radius: 6px; background: #E8F0FC; color: #1F5FC4">Fintech</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px; font-weight: 600">Zero Finance</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A4A5E">Finanze personali: chat con AI, import degli estratti conto, budget e investimenti, login biometrico. Su Google Play.</p>
+<p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7A8899">Next.js · Firebase · MCP</p>
+<a href="https://zerofinance.it" style="font-size: 14px; font-weight: 600">zerofinance.it ↗</a>
+</article>
+<article class="card" style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 4px 8px; border-radius: 6px; background: #E8F0FC; color: #1F5FC4">Mobilità</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px; font-weight: 600">Zero Garage</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A4A5E">L’auto sotto controllo: scadenze, manutenzione, rifornimenti e spese, con promemoria automatici.</p>
+<p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7A8899">Next.js · Capacitor · MCP</p>
+<a href="https://zerogarage.app" style="font-size: 14px; font-weight: 600">zerogarage.app ↗</a>
+</article>
+<article class="card" style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 4px 8px; border-radius: 6px; background: #E8F0FC; color: #1F5FC4">Sport</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px; font-weight: 600">Zero Fitness</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3A4A5E">Schede, carichi e progressi, con la progressione dei pesi calcolata seduta dopo seduta.</p>
+<p style="margin: auto 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7A8899">Next.js · Firebase · MCP</p>
+<a href="https://zerofitness.app" style="font-size: 14px; font-weight: 600">zerofitness.app ↗</a>
+</article>
+</div>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7A8899">2026 · Lead Developer &amp; Architect</p>
+</section>
+
+<section data-shape="CRM" style="min-height: 80vh; display: flex; flex-direction: column; justify-content: center; gap: 20px; max-width: 620px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2F6FD0">03 · Progetti per clienti</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; font-size: 36px; color: #06111F">Gestionali su misura</h2>
+</div>
+<article class="card" style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center"><h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 600">Vinifera</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 4px 8px; border-radius: 6px; background: #E8F0FC; color: #1F5FC4">Wine · 2026</span></div>
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #5B6B7F">CRM per laboratorio enologico · Lead Developer &amp; Architect</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4A5E">Clienti, preventivi con PDF personalizzati, campioni in lavorazione, pacchetti prepagati e pagamenti a rate. Dashboard in tempo reale, notifiche Telegram ed email.</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7A8899">Next.js 15 · TypeScript · Firebase · react-pdf · Resend</p>
+<a href="https://viniferastudioenologico.it" style="font-size: 14px; font-weight: 600">viniferastudioenologico.it ↗</a>
+</article>
+</section>
+
+<section id="esperienza" data-shape="R&amp;D" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 20px; max-width: 620px; padding: 56px 0">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2F6FD0">04 · Esperienza</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; font-size: 36px; color: #06111F">Dove ho lavorato</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; border-left: 2px solid #DCE4EF; padding-left: 20px">
+<article class="card" style="position: relative; background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center"><h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px; font-weight: 600">CambiaVerso</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 4px 8px; border-radius: 6px; background: #06111F; color: #FFFFFF">nov 2026 – oggi</span></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4A5E">Ricerca e sviluppo.</p>
+</article>
+<article class="card" style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center"><h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px; font-weight: 600">Acontel · Agritech 4.0</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7A8899">mag 2023 – ott 2026</span></div>
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #5B6B7F">Full Stack Developer</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4A5E">Backend per sistemi IoT agricoli con dati in tempo reale: guida del backend end-to-end, API REST, integrazione IoT e modellazione dei dati.</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7A8899">Node.js · TypeScript · Prisma · Vue 3 · MySQL</p>
+</article>
+<article class="card" style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center"><h3 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 20px; font-weight: 600">OnMobility · Mobilità elettrica</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7A8899">ott 2021 – ott 2026</span></div>
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #5B6B7F">Full Stack Developer</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4A5E">L’app OnMobility e il gestionale interno di una piattaforma di mobilità elettrica, con backend API REST e MySQL.</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7A8899">Node.js · MySQL · REST API</p>
+</article>
+</div>
+</section>
+
+<section id="siti" data-shape="WWW" style="min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: 20px; max-width: 620px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2F6FD0">05 · Siti</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; font-size: 36px; color: #06111F">Online</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<a class="card" href="https://viniferastudioenologico.it" style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px; color: #0E1A2B"><span style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 18px; font-weight: 600">viniferastudioenologico.it ↗</span><span style="font-size: 14px; color: #5B6B7F">Sito del laboratorio Vinifera Studio</span></a>
+<a class="card" href="https://colleiano.it" style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 8px; color: #0E1A2B"><span style="font-family: 'Space Grotesk', Arial, sans-serif; font-size: 18px; font-weight: 600">colleiano.it ↗</span><span style="font-size: 14px; color: #5B6B7F">Sito e gestionale della festa di Colleiano</span></a>
+</div>
+</section>
+
+<section id="contatti" data-shape="@" style="min-height: 86vh; display: flex; flex-direction: column; justify-content: center; gap: 24px; max-width: 620px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2F6FD0">06 · Contatti</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.02em; color: #06111F">Hai un progetto in mente?</h2>
+<div style="background: #FFFFFF; border: 1px solid #E3E8EF; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 28px rgba(14,26,43,0.06)">
+<a href="mailto:alessiobernardinidev@gmail.com" style="display: flex; align-items: center; gap: 16px; padding: 18px 20px; color: #0E1A2B">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #06111F; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #5B6B7F">Email</span><span style="font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">alessiobernardinidev@gmail.com</span></span>
+<span aria-hidden="true" style="color: #9AA7B6; font-size: 18px">›</span>
+</a>
+<a href="https://wa.me/393347132869" style="display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-top: 1px solid #EEF1F5; color: #0E1A2B">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #25D366; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #5B6B7F">WhatsApp</span><span style="font-size: 15px; font-weight: 600">Scrivimi un messaggio</span></span>
+<span aria-hidden="true" style="color: #9AA7B6; font-size: 18px">›</span>
+</a>
+<a href="https://www.linkedin.com/" style="display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-top: 1px solid #EEF1F5; color: #0E1A2B">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #0A66C2; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #5B6B7F">LinkedIn</span><span style="font-size: 15px; font-weight: 600">Profilo professionale</span></span>
+<span aria-hidden="true" style="color: #9AA7B6; font-size: 18px">›</span>
+</a>
+</div>
+<p style="margin: 40px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7A8899">© 2026 Alessio Bernardini · P.IVA 02607070444 · Privacy</p>
+</section>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+function sampleShape(text, count) {
+  const W = 640, H = 360;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  let size = 300;
+  g.font = '700 ' + size + 'px "Space Grotesk", Arial, sans-serif';
+  while (g.measureText(text).width > W * 0.92 && size > 40) { size -= 10; g.font = '700 ' + size + 'px "Space Grotesk", Arial, sans-serif'; }
+  g.fillText(text, W / 2, H / 2 + size * 0.04);
+  const data = g.getImageData(0, 0, W, H).data;
+  const pts = [];
+  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (data[(y * W + x) * 4] > 128) pts.push([x / W - 0.5, y / H - 0.5]);
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const p = pts.length ? pts[Math.floor((i * 7919) % pts.length)] : [0, 0];
+    out.push([p[0] + (Math.random() - 0.5) * 0.004, p[1] + (Math.random() - 0.5) * 0.004]);
+  }
+  return out;
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.canvas = null; this.scroller = null; this.raf = 0;
+    this.pointer = { x: -9999, y: -9999 };
+    this.active = 0; this.shapes = {}; this.parts = []; this.count = 0;
+    this.reduced = false;
+  }
+  componentDidMount() {
+    this.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const start = () => { this.initParts(); const loop = () => { this.draw(); this.raf = requestAnimationFrame(loop); }; this.raf = requestAnimationFrame(loop); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  initParts() {
+    const w = this.canvas ? this.canvas.clientWidth : 1200;
+    this.count = w < 720 ? 1300 : 4200;
+    this.parts = [];
+    for (let i = 0; i < this.count; i++) this.parts.push({ x: Math.random() * w, y: Math.random() * 900, vx: 0, vy: 0, s: 1.2 + Math.random() * 2.6, c: Math.random() });
+  }
+  shape(name) {
+    if (!this.shapes[name]) this.shapes[name] = sampleShape(name, this.count);
+    return this.shapes[name];
+  }
+  draw() {
+    const cv = this.canvas;
+    if (!cv || !this.parts.length) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const mobile = w < 900;
+    const boxW = mobile ? w * 1.0 : w * 0.56;
+    const boxH = boxW * 0.5625;
+    const cx = mobile ? w / 2 : w * 0.7;
+    const cy = mobile ? h * 0.55 : h * 0.52;
+    const names = this.sectionNames || ['AB'];
+    const target = this.shape(names[this.active] || 'AB');
+    const px = this.pointer.x, py = this.pointer.y;
+    const t = performance.now() * 0.001;
+    const alpha = mobile ? 0.28 : 0.9;
+    const cols = [`rgba(47,111,208,${alpha})`, `rgba(76,155,255,${alpha})`, `rgba(6,17,31,${alpha * 0.8})`];
+    for (let i = 0; i < this.parts.length; i++) {
+      const p = this.parts[i];
+      const tg = target[i];
+      const tx = cx + tg[0] * boxW + Math.sin(t + i) * 1.2;
+      const ty = cy + tg[1] * boxH * 1.0 + Math.cos(t * 0.8 + i) * 1.2;
+      if (this.reduced) { p.x = tx; p.y = ty; }
+      else {
+        p.vx += (tx - p.x) * 0.018; p.vy += (ty - p.y) * 0.018;
+        const dx = p.x - px, dy = p.y - py, d2 = dx * dx + dy * dy;
+        if (d2 < 12000) { const f = (12000 - d2) / 12000 * 2.2; const d = Math.sqrt(d2) || 1; p.vx += dx / d * f; p.vy += dy / d * f; }
+        p.vx *= 0.86; p.vy *= 0.86; p.x += p.vx; p.y += p.vy;
+      }
+      ctx.fillStyle = cols[p.c < 0.55 ? 0 : p.c < 0.85 ? 1 : 2];
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, 6.2832); ctx.fill();
+    }
+  }
+  updateActive() {
+    const el = this.scroller;
+    if (!el) return;
+    const secs = el.querySelectorAll('[data-shape]');
+    if (!this.sectionNames) this.sectionNames = Array.prototype.map.call(secs, (s) => s.getAttribute('data-shape'));
+    const mid = el.scrollTop + el.clientHeight * 0.5;
+    let idx = 0;
+    secs.forEach((s, i) => { if (s.offsetTop <= mid) idx = i; });
+    this.active = idx;
+  }
+  renderVals() {
+    return {
+      setCanvas: (el) => { this.canvas = el; },
+      setScroller: (el) => { this.scroller = el; if (el) this.updateActive(); },
+      onScroll: () => { this.updateActive(); },
+      onPointer: (e) => { const r = e.currentTarget.getBoundingClientRect(); this.pointer = { x: e.clientX - r.left, y: e.clientY - r.top }; },
+      onLeave: () => { this.pointer = { x: -9999, y: -9999 }; },
+    };
+  }
+}
+</script>
+</body>
+</html>
