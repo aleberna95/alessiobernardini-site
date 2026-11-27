@@ -10,7 +10,7 @@ agritech e fintech, con sviluppo assistito dall'intelligenza artificiale.
 Una famiglia di app personali. Ognuna ha un server MCP: si collega a Claude e si consulta a parole.
 - Zero Finance (https://zerofinance.it): finanze personali con chat AI, import degli estratti conto, budget e investimenti. Su Google Play.
 - Zero Garage (https://zerogarage.app): scadenze, manutenzione, rifornimenti e spese dell'auto.
-- Zero Fitness (https://zerofitness.app): schede, carichi e progressi, con la progressione dei pesi calcolata seduta dopo seduta.
+- Zero Fitness: schede, carichi e progressi, con la progressione dei pesi calcolata seduta dopo seduta.
 
 ## Progetti per clienti
 - Vinifera: CRM per laboratorio enologico (clienti, preventivi con PDF, campioni, pacchetti prepagati, pagamenti a rate). https://viniferastudioenologico.it
@@ -26,6 +26,6 @@ Una famiglia di app personali. Ognuna ha un server MCP: si collega a Claude e si
 
 ## Contatti
 - Sito: https://alessiobernardini.dev
-- Email: alessiobernardinidev@gmail.com
+- Email: alebernardini95@gmail.com
 - LinkedIn: https://www.linkedin.com/in/alessiobernardini
 - P.IVA: 02607070444

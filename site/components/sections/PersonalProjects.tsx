@@ -29,7 +29,11 @@ export default function PersonalProjects() {
             <p className="mb-0 mt-auto font-[family-name:var(--font-mono)] text-[11px] text-faint">
               {p.stack}
             </p>
-            <ExternalLink href={p.url}>{p.urlLabel}</ExternalLink>
+            {p.url ? (
+              <ExternalLink href={p.url}>{p.urlLabel}</ExternalLink>
+            ) : (
+              <span className="text-sm font-semibold text-faint">Sito in arrivo</span>
+            )}
           </Card>
         ))}
       </div>

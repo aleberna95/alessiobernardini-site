@@ -2,7 +2,7 @@
 // (docs/specs/bozza-sito-approvata.html): apostrofi tipografici compresi.
 
 export const CONTACT = {
-  email: 'alessiobernardinidev@gmail.com', // DA CONFERMARE con Alessio: il vecchio sito usava alebernardini95@gmail.com
+  email: 'alebernardini95@gmail.com',
   whatsappUrl: `https://wa.me/393347132869?text=${encodeURIComponent('Ciao Alessio, vorrei parlarti di un progetto.')}`,
   linkedinUrl: 'https://www.linkedin.com/in/alessiobernardini',
   vat: '02607070444',
@@ -42,8 +42,9 @@ export interface PersonalProject {
   tag: string
   description: string
   stack: string
-  url: string
-  urlLabel: string
+  /** Assente finché il dominio non è attivo: la card mostra "Sito in arrivo". */
+  url?: string
+  urlLabel?: string
 }
 
 export const PERSONAL_PROJECTS = {
@@ -74,8 +75,6 @@ export const PERSONAL_PROJECTS = {
       tag: 'Sport',
       description: 'Schede, carichi e progressi, con la progressione dei pesi calcolata seduta dopo seduta.',
       stack: 'Next.js · Firebase · MCP',
-      url: 'https://zerofitness.app', // dominio DA CONFERMARE
-      urlLabel: 'zerofitness.app',
     },
   ] satisfies PersonalProject[],
   footnote: '2026 · Lead Developer & Architect',
