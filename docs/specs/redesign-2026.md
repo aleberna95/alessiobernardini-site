@@ -260,3 +260,26 @@ In un commento in cima al file metti l'origine e la licenza di ogni icona.
 4. In fondo a questo file aggiungi `## Esiti`: cosa hai fatto per fase, cosa hai dovuto adattare e perché, eventuali dubbi. Commit.
 
 Non fare push e non toccare `firebase.json` né `.github/`.
+
+## Esiti
+
+Eseguito il 27 novembre 2026 sul branch `redesign-2026`, un commit per fase (la fase 8, accessibilità, è stata applicata nelle fasi 4-6 e verificata con gli screenshot: nessun commit a sé).
+
+- **Fase 1**: eliminati i file elencati, `motion` disinstallato (`app/qr` non lo usava), svg di scaffolding rimossi (nessun riferimento). `.env.example` non esiste nel repo: niente da togliere.
+- **Fase 2**: tre pacchetti `@fontsource-variable`, import in `layout.tsx`, variabili `--font-*` in `globals.css`.
+- **Fase 3**: `lib/content.ts` riscritto, un solo set di costanti tipizzate. Aggiunti `NAV_LINKS` e un `id: 'top'` sull'hero (per il link del logo).
+- **Fase 4**: tema `@theme`, Nav, primitivi `Card/Tag/Eyebrow/ExternalLink`, sezioni server. Hover delle card solo CSS.
+- **Fase 5**: `ParticleField` come da §5 (stato in `useRef`, un solo `useEffect`).
+- **Fase 6**: contatti con SVG reali (Lucide mail, Simple Icons WhatsApp e LinkedIn), `ContactLink` con `contact_click`. Il footer sta dentro la sezione contatti, come nella bozza.
+- **Fase 7**: metadata, JSON-LD, `llms.txt`, privacy (27 novembre 2026), OG image rigenerata (font da `@fontsource`, "AB" campionato con seme fisso). Sitemap già corretta.
+- **Fase 9**: `site/CLAUDE.md` riscritto, riga "Storico" in `REBUILD.md` e `BRAINSTORM.md`.
+- **Fase 10**: `npm run lint` e `npm run build:check` verdi; il grep di controllo restituisce vuoto. Screenshot (Chrome di sistema con Playwright Python) in `/home/claude/redesign-shots/`, nessun errore in console.
+
+### Adattamenti e dubbi
+
+- I campi `y` iniziali delle particelle usano `innerHeight` invece del `900` fisso della bozza.
+- Nella bozza i link esterni non avevano `target`; qui, come da §4, hanno `target="_blank" rel="noopener"`.
+- Nel JSON-LD `Person` ho tolto `image` (puntava a `photo.png`, inesistente) e `telephone`; in `ProfessionalService` niente `priceRange`, `contactPoint` e descrizione dei servizi.
+- Da confermare con Alessio: l'email `alessiobernardinidev@gmail.com` (il vecchio sito usava `alebernardini95@gmail.com`) e il dominio `zerofitness.app`.
+- Su desktop, nella sezione "Zero" le card (colonna da 620px) coprono in parte la parola ZERO; succede anche nella bozza, dove forma e colonna hanno le stesse proporzioni. Su mobile le particelle (alpha 0.28) stanno dietro alle card bianche e si vedono solo negli spazi tra i blocchi: è il comportamento previsto dalla specifica, ma su alcune sezioni (progetti, contatti) la forma è quasi invisibile.
+- Non verificati: modalità `prefers-reduced-motion` e ripresa dopo scheda nascosta (implementate, non provate nel browser).
