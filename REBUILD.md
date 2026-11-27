@@ -1,3 +1,5 @@
+Storico: superato dal redesign di novembre 2026 (`docs/specs/redesign-2026.md`).
+
 # REBUILD — Sito alessiobernardini.dev
 
 > Documento di esecuzione. Ogni step è atomico. Esegui in ordine.

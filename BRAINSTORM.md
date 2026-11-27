@@ -1,3 +1,5 @@
+Storico: superato dal redesign di novembre 2026 (`docs/specs/redesign-2026.md`).
+
 # alessiobernardini.dev — Brainstorming Sito Personale
 
 > Documento di concept / north star per il sito personale.
